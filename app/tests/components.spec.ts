@@ -10,6 +10,7 @@ import {
 	mockItems as mockNavItems,
 } from "./_mock";
 
+// MARK: Components
 import Banner from "#components/Banner.svelte";
 import Dialogue from "#components/Dialogue.svelte";
 import EventCard from "#components/EventCard.svelte";
@@ -38,6 +39,7 @@ const componentMocks = vi.hoisted(() => ({
 
 vi.mock("jsqr", () => componentMocks.jsQR);
 
+// MARK: Mock
 vi.mock("#lib/remotes/events.remote.js", () => {
 	function field() {
 		let current = "";
@@ -132,6 +134,7 @@ vi.mock("#lib/remotes/events.remote.js", () => {
 	};
 });
 
+// MARK: Mock
 vi.mock("#lib/remotes/tickets.remote.js", () => {
 	function field() {
 		return {
@@ -184,6 +187,7 @@ vi.mock("#lib/remotes/tickets.remote.js", () => {
 	};
 });
 
+// MARK: After Each
 afterEach(() => {
 	componentMocks.getTicket.mockReset();
 	componentMocks.jsQR.mockReset();
